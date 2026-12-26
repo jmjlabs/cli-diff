@@ -44,7 +44,7 @@ pub fn run_diff(old_text: &str, new_text: &str, unified: bool) -> String {
         format_compact(&ops)
     };
     format!(
-        "{\"changed\":{},\"added\":{},\"deleted\":{},\"equal\":{},\"output\":\"{}\"}",
+        "{{\"changed\":{},\"added\":{},\"deleted\":{},\"equal\":{},\"output\":\"{}\"}}",
         changed,
         added,
         deleted,
