@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_diff::{diff_lines, format_compact, format_unified, has_differences};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-diff", version, about = "Compare two files line by line using LCS")]
+#[command(
+    name = "cli-diff",
+    version,
+    about = "Compare two files line by line using LCS"
+)]
 struct Cli {
     /// Output unified diff format (default)
     #[arg(short = 'u', long = "unified")]

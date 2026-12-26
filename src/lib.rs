@@ -63,8 +63,14 @@ pub fn format_unified(old_name: &str, new_name: &str, ops: &[DiffOp<'_>]) -> Str
     }
     let mut out = String::new();
     out.push_str(&format!("--- {old_name}\n+++ {new_name}\n"));
-    let old_count = ops.iter().filter(|o| !matches!(o, DiffOp::Insert(_))).count();
-    let new_count = ops.iter().filter(|o| !matches!(o, DiffOp::Delete(_))).count();
+    let old_count = ops
+        .iter()
+        .filter(|o| !matches!(o, DiffOp::Insert(_)))
+        .count();
+    let new_count = ops
+        .iter()
+        .filter(|o| !matches!(o, DiffOp::Delete(_)))
+        .count();
     out.push_str(&format!("@@ -1,{old_count} +1,{new_count} @@\n"));
     for op in ops {
         match op {

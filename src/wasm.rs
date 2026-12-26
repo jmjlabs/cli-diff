@@ -26,8 +26,14 @@ pub fn run_diff(old_text: &str, new_text: &str, unified: bool) -> String {
     let old_lines: Vec<&str> = old_text.lines().collect();
     let new_lines: Vec<&str> = new_text.lines().collect();
     let ops = diff_lines(&old_lines, &new_lines);
-    let added = ops.iter().filter(|o| matches!(o, DiffOp::Insert(_))).count();
-    let deleted = ops.iter().filter(|o| matches!(o, DiffOp::Delete(_))).count();
+    let added = ops
+        .iter()
+        .filter(|o| matches!(o, DiffOp::Insert(_)))
+        .count();
+    let deleted = ops
+        .iter()
+        .filter(|o| matches!(o, DiffOp::Delete(_)))
+        .count();
     let equal = ops.iter().filter(|o| matches!(o, DiffOp::Equal(_))).count();
     let changed = has_differences(&ops);
     let formatted = if !changed {
