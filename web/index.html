@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-diff — LCS Minimal Line Diff Engine | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-diff</h1>
+      <p class="subtitle">Computes minimal line-level edit scripts using dynamic-programming Longest Common Subsequence (LCS), supporting unified (<code>-u</code>) and compact diff formats.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Original &amp; Modified</span><span>LCS DP</span></div>
+      <div class="preset-bar">
+        <button type="button" data-preset="code">Refactor</button>
+        <button type="button" data-preset="same">Identical</button>
+        <button type="button" data-preset="config">Config Change</button>
+      </div>
+      <div class="two-col-inputs">
+        <div class="field-group">
+          <label for="oldText">a.txt (old)</label>
+          <textarea id="oldText" spellcheck="false">line 1
+alpha
+beta
+gamma
+done</textarea>
+        </div>
+        <div class="field-group">
+          <label for="newText">b.txt (new)</label>
+          <textarea id="newText" spellcheck="false">line 1
+alpha
+BETA
+gamma
+delta
+done</textarea>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="flag-chip"><input type="checkbox" id="flagU" checked /> -u unified format</label>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Compute Diff</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Diff Output</span><span id="diffBadge">Changed</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Added (+)</div><div id="mAdd" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Deleted (-)</div><div id="mDel" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Unchanged</div><div id="mEq" class="metric-val">0</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-diff">github.com/jmjlabs/cli-diff</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

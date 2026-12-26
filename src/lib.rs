@@ -1,3 +1,6 @@
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DiffOp<'a> {
     Equal(&'a str),
